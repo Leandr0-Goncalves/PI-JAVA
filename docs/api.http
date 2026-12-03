@@ -1,0 +1,87 @@
+@base = http://localhost:8080
+
+### Aula Hello
+GET {{base}}/hello
+
+### Saúde do backend Java
+GET {{base}}/api/health
+
+### Login: mantenha o cookie devolvido nas próximas requisições.
+POST {{base}}/api/auth/login
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"email":"admin@local.test","password":"12345678"}
+
+### Usuário autenticado
+GET {{base}}/api/auth/me
+
+### Listagem e consulta por ID (IDs 1 a 4 no banco de avaliação novo)
+GET {{base}}/api/materials
+
+###
+GET {{base}}/api/materials/1
+
+### Cadastro: anote o ID devolvido e utilize nas chamadas seguintes.
+POST {{base}}/api/materials
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"name":"Material da apresentação","description":"Pacote","unit_type":"measure","unit":"kg","unit_amount":5,"perishable":true,"minimum_stock":5}
+
+### Entrada relacional: material_id referencia um material existente.
+POST {{base}}/api/materials/entries
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"material_id":1,"quantity":10,"lot_number":"AULA-01","expiration_date":"2030-12-31","notes":"Demonstração de entrada por lote"}
+
+### Lotes associados ao material
+GET {{base}}/api/materials/1/lots
+
+### Criação com associação requisição -> itens -> material
+POST {{base}}/api/requisitions
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"items":[{"materialId":1,"quantity":2}]}
+
+### Requisições recebidas: anote o ID que deseja revisar.
+GET {{base}}/api/requisitions
+
+### Revisão da requisição inicial de demonstração (somente uma vez).
+POST {{base}}/api/requisitions/1/review
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"status":"approved","comment":"Aprovação de demonstração"}
+
+### Consulte o saldo e os movimentos resultantes.
+GET {{base}}/api/materials/1/movements
+
+### CRUD: atualização completa do material 1.
+PUT {{base}}/api/materials/1
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"name":"Arroz branco","description":"Atualizado na apresentação","unit_type":"measure","unit":"kg","unit_amount":5,"perishable":true,"minimum_stock":20}
+
+### Validação: deve devolver 400.
+POST {{base}}/api/materials
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{"name":"","unit_type":"measure","unit":"kg","unit_amount":-1,"perishable":true,"minimum_stock":-1}
+
+### Auditoria
+GET {{base}}/api/audit
+
+### Setores e usuários (associação por departmentId).
+GET {{base}}/api/departments
+
+###
+GET {{base}}/api/users
+
+### Logout
+POST {{base}}/api/auth/logout
+X-Requested-With: XMLHttpRequest

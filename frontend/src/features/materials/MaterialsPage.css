@@ -1,0 +1,255 @@
+.materials-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--color-text);
+}
+
+.materials-page__header {
+  margin-bottom: 28px;
+}
+
+.materials-page__header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.materials-page__header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.materials-page__section {
+  margin: 24px 0;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.materials-page__section h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--color-text);
+}
+
+.materials-page__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.materials-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.materials-page__field--full {
+  grid-column: 1 / -1;
+}
+
+.materials-page__field label,
+.materials-page__label {
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.materials-page__field input:not([type="checkbox"]):not([type="radio"]),
+.materials-page__field select,
+.materials-page__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.materials-page__field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.materials-page__field input:focus,
+.materials-page__field select:focus,
+.materials-page__field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(30 90 156 / 12%);
+}
+
+.materials-page__radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+}
+
+.materials-page__radio-option,
+.materials-page__checkbox {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  cursor: pointer;
+}
+
+.materials-page__radio-option input,
+.materials-page__checkbox input {
+  accent-color: var(--color-primary);
+}
+
+.materials-page__field small {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.materials-page__preview {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.materials-page__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.materials-page__button {
+  width: fit-content;
+  padding: 10px 16px;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary);
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.materials-page__button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.materials-page__button--secondary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.materials-page__button--secondary:hover:not(:disabled) {
+  background: var(--color-background);
+}
+
+.materials-page__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.materials-page__message {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.materials-page__message--error {
+  color: var(--color-danger);
+  background: rgba(211, 47, 47, 0.08);
+  border: 1px solid rgba(211, 47, 47, 0.18);
+}
+
+.materials-page__message--success {
+  color: var(--color-success);
+  background: rgba(46, 125, 50, 0.08);
+  border: 1px solid rgba(46, 125, 50, 0.18);
+}
+
+.materials-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.materials-page__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.materials-page__item div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.materials-page__item span {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.materials-page__item-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px !important;
+}
+
+@media (max-width: 700px) {
+  .materials-page {
+    padding: 16px;
+  }
+
+  .materials-page__section {
+    padding: 17px;
+  }
+
+  .materials-page__form {
+    grid-template-columns: 1fr;
+  }
+
+  .materials-page__field--full,
+  .materials-page__preview,
+  .materials-page__actions {
+    grid-column: auto;
+  }
+
+  .materials-page__actions {
+    flex-direction: column-reverse;
+  }
+
+  .materials-page__button {
+    width: 100%;
+  }
+
+  .materials-page__item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
