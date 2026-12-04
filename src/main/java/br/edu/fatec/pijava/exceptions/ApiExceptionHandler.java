@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.*;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+// Converte erros e validações em respostas JSON.
 @RestControllerAdvice
 public class ApiExceptionHandler {
   @ExceptionHandler(ApiException.class)

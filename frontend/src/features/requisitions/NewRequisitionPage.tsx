@@ -30,6 +30,7 @@ type AvailabilityItem = {
 };
 type CreatedRequisition = { id: string; items: AvailabilityItem[] };
 
+// Monta um pedido com os produtos e suas quantidades.
 export function NewRequisitionPage() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [loading, setLoading] = useState(true);
@@ -112,12 +113,14 @@ export function NewRequisitionPage() {
     }
   }
 
+  // Relaciona os produtos selecionados aos saldos disponíveis.
   const materialById = new Map(
     materials.map((material) => [String(material.id), material]),
   );
   const selectedIds = watchedItems
     .map((item) => String(item?.materialId ?? ""))
     .filter(Boolean);
+  // Impede o envio quando a quantidade ultrapassa o saldo.
   const hasShortage = watchedItems.some((item) => {
     const material = materialById.get(String(item?.materialId ?? ""));
     return material && Number(item?.quantity) > material.currentStock;

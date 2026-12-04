@@ -42,6 +42,7 @@ const initialForm: MaterialForm = {
   minimum_stock: 0,
 };
 
+// Controla o formulário e a lista de materiais.
 export default function MaterialsPage() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [form, setForm] = useState<MaterialForm>(initialForm);
@@ -57,6 +58,7 @@ export default function MaterialsPage() {
     markComplete: markMaterialsLoadComplete,
   } = useLoadingComplete();
 
+  // Busca os materiais em GET /api/materials.
   async function loadMaterials() {
     const data = await api<{ materials: Material[] }>("/materials");
     setMaterials(data.materials);
@@ -84,6 +86,7 @@ export default function MaterialsPage() {
     setSuccess("");
   }
 
+  // Copia o cadastro selecionado para os campos do formulário.
   function startEditing(material: Material) {
     setEditingMaterialId(material.id);
     setForm({
@@ -101,6 +104,7 @@ export default function MaterialsPage() {
     setSuccess("");
   }
 
+  // Valida o cadastro antes de enviá-lo ao backend.
   async function handleSave(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -133,6 +137,7 @@ export default function MaterialsPage() {
       return;
     }
 
+    // Monta o JSON conforme a classificação por medida ou tamanho.
     const payload = {
       name: form.name.trim(),
       description: form.description.trim() || null,
@@ -147,6 +152,7 @@ export default function MaterialsPage() {
     setSaving(true);
 
     try {
+      // Usa POST para criar e PATCH para atualizar o material.
       const data = await api<{ material: Material }>(
         editingMaterialId === null
           ? "/materials"
@@ -186,6 +192,7 @@ export default function MaterialsPage() {
     return `${Number(material.unit_amount)} ${material.unit ?? ""}`;
   }
 
+  // Exibe mensagens, formulário e lista de materiais.
   return (
     <main className="materials-page">
       <header className="materials-page__header">

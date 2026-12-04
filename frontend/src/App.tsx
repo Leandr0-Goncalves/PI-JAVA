@@ -8,10 +8,12 @@ import { antdTheme } from './theme/antdTheme'
 
 export type AuthUser = { id: string; name: string; email: string; role: string }
 
+// Alterna entre a tela de login e as páginas autenticadas.
 function App() {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [loading, setLoading] = useState(true)
 
+  // Consulta a sessão ao abrir a aplicação.
   useEffect(() => {
     api<{ user: AuthUser }>('/auth/me')
       .then((result) => setUser(result.user))
@@ -19,6 +21,7 @@ function App() {
       .finally(() => setLoading(false))
   }, [])
 
+  // Encerra a sessão no servidor e limpa o usuário da interface.
   async function logout() {
     try {
       await api('/auth/logout', { method: 'POST' })

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.*;
 import java.util.*;
 
+// Representa um setor da instituição.
 @Entity
 @Table(name = "departments")
 public class Department extends BaseEntity {
@@ -17,6 +18,7 @@ public class Department extends BaseEntity {
   private boolean active = true;
 
   @OneToMany(mappedBy = "department")
+  // O vínculo é mantido pelo campo department de User.
   private List<User> users = new ArrayList<>();
 
   public Department() {}

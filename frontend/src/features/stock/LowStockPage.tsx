@@ -36,6 +36,7 @@ const requisitionStatusColors: Record<string, string> = {
   cancelled: "default",
 };
 
+// Exibe os alertas e a consulta correspondente ao perfil.
 export default function LowStockPage({ role }: { role: string }) {
   const isRequester = role === "requester";
   const [materials, setMaterials] = useState<LowStockMaterial[]>([]);
@@ -43,6 +44,7 @@ export default function LowStockPage({ role }: { role: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Consulta os dados necessários para atualizar os alertas.
   const loadAlerts = useCallback(async () => {
     setLoading(true);
     try {

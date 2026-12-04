@@ -5,6 +5,7 @@ import br.edu.fatec.pijava.services.HistoryService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.*;
 
+// Expõe os resumos do dashboard e o histórico de movimentações.
 @RestController
 @RequestMapping("/api")
 public class HistoryController {
@@ -15,11 +16,13 @@ public class HistoryController {
   }
 
   @GetMapping("/dashboard")
+  // Entrega os totais exibidos na visão geral.
   public Object dashboard(HttpServletRequest req) {
     return service.dashboard(Access.user(req));
   }
 
   @GetMapping("/movements")
+  // Recebe período e paginação para consultar o histórico.
   public Object movements(
       @RequestParam String from,
       @RequestParam String to,

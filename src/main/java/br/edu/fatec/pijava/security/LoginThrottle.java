@@ -5,12 +5,14 @@ import java.time.*;
 import java.util.*;
 import org.springframework.stereotype.Component;
 
+// Limita as tentativas de login por endereço de origem.
 @Component
 public class LoginThrottle {
   private record Attempt(int count, Instant start) {}
 
   private final Map<String, Attempt> attempts = new HashMap<>();
 
+  // Descarta tentativas antigas e aplica o limite de acesso.
   public synchronized void check(String address) {
     Instant cutoff = Instant.now().minusSeconds(900);
     attempts.entrySet().removeIf(e -> e.getValue().start().isBefore(cutoff));
@@ -23,6 +25,7 @@ public class LoginThrottle {
         address, a == null ? new Attempt(1, Instant.now()) : new Attempt(a.count() + 1, a.start()));
   }
 
+  // Libera o contador após um login válido.
   public synchronized void success(String address) {
     attempts.remove(address);
   }

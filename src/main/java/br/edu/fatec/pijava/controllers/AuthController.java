@@ -10,6 +10,7 @@ import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+// Controla o login, a sessão atual e o logout.
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -22,10 +23,12 @@ public class AuthController {
   }
 
   @PostMapping("/login")
+  // Autentica o usuário e cria uma nova sessão.
   public Map<String, ?> login(@Valid @RequestBody Login body, HttpServletRequest request) {
     throttle.check(request.getRemoteAddr());
     var user = auth.login(body);
     throttle.success(request.getRemoteAddr());
+    // Substitui a sessão anterior após autenticar.
     var old = request.getSession(false);
     if (old != null) old.invalidate();
     var session = request.getSession(true);
@@ -35,11 +38,13 @@ public class AuthController {
   }
 
   @GetMapping("/me")
+  // Retorna os dados do usuário autenticado.
   public Map<String, ?> me(HttpServletRequest request) {
     return Map.of("user", ApiMapper.user(Access.user(request)));
   }
 
   @PostMapping("/logout")
+  // Encerra a sessão e remove o cookie de acesso.
   public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
     var session = request.getSession(false);
     if (session != null) {

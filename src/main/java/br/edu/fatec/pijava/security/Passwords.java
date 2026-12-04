@@ -5,12 +5,14 @@ import java.util.*;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
+// Protege as senhas com hash e salt aleatório.
 public final class Passwords {
   private static final SecureRandom RANDOM = new SecureRandom();
   private static final int ITERATIONS = 210_000;
 
   private Passwords() {}
 
+  // Gera um salt novo e calcula o hash da senha.
   public static String hash(String password) {
     byte[] salt = new byte[16];
     RANDOM.nextBytes(salt);
@@ -22,6 +24,7 @@ public final class Passwords {
         + Base64.getEncoder().encodeToString(derive(password, salt, ITERATIONS));
   }
 
+  // Compara os hashes sem depender da senha em texto puro.
   public static boolean matches(String password, String encoded) {
     try {
       String[] parts = encoded.split("\\$");
@@ -34,6 +37,7 @@ public final class Passwords {
     }
   }
 
+  // Aplica PBKDF2 e limpa a cópia temporária da senha.
   private static byte[] derive(String password, byte[] salt, int iterations) {
     var spec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256);
     try {

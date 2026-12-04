@@ -8,6 +8,7 @@ import java.util.Set;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
+// Verifica a origem da chamada e a sessão antes de acessar a API.
 @Component
 public class SessionInterceptor implements HandlerInterceptor {
   private final AuthService auth;
@@ -17,6 +18,7 @@ public class SessionInterceptor implements HandlerInterceptor {
   }
 
   @Override
+  // Recusa chamadas sem proteção ou sem uma sessão válida.
   public boolean preHandle(
       HttpServletRequest request, HttpServletResponse response, Object handler) {
     response.setHeader("Cache-Control", "no-store");
@@ -39,6 +41,7 @@ public class SessionInterceptor implements HandlerInterceptor {
         }
       }
     }
+    // Libera as rotas públicas antes de exigir a sessão.
     String path = request.getRequestURI();
     if (path.equals("/api/health")
         || path.equals("/api/auth/login")

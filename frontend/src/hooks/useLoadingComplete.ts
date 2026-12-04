@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+// Exibe brevemente a confirmação de carregamento concluído.
 export function useLoadingComplete() {
   const [showComplete, setShowComplete] = useState(false);
   const timeoutId = useRef<number | undefined>(undefined);

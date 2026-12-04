@@ -4,18 +4,22 @@ import jakarta.persistence.*;
 import java.time.*;
 import java.util.*;
 
+// Representa o pedido de materiais feito por um usuário.
 @Entity
 @Table(name = "requisitions")
 public class Requisition extends BaseEntity {
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "requester_id", nullable = false)
+  // A chave requester_id identifica quem fez o pedido.
   private User requester;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "department_id")
+  // O setor pode ficar vazio em uma requisição de administrador.
   private Department department;
 
   @Column(nullable = false, length = 20)
+  // Toda requisição começa pendente de análise.
   private String status = "pending";
 
   @Column(length = 2000)
@@ -23,11 +27,13 @@ public class Requisition extends BaseEntity {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "reviewed_by")
+  // Registra o administrador responsável pela decisão.
   private User reviewedBy;
 
   private Instant reviewedAt;
 
   @OneToMany(mappedBy = "requisition", cascade = CascadeType.ALL, orphanRemoval = true)
+  // Os itens pertencem à requisição e são salvos junto com ela.
   private List<RequisitionItem> items = new ArrayList<>();
 
   public Requisition() {}

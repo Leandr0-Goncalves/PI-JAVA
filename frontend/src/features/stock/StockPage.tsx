@@ -25,6 +25,7 @@ type MaterialLot = {
   current_quantity: number;
 };
 
+// Exibe os saldos e permite consultar os lotes de cada material.
 export default function StockPage() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(
@@ -44,6 +45,7 @@ export default function StockPage() {
     markComplete: markLotsLoadComplete,
   } = useLoadingComplete();
 
+  // Atualiza os cadastros usados na consulta de estoque.
   async function loadMaterials() {
     try {
       setLoading(true);
@@ -71,6 +73,7 @@ export default function StockPage() {
     }
   }
 
+  // Busca os lotes vinculados ao material selecionado.
   async function openLots(material: Material) {
     setSelectedMaterial(material);
     setLots([]);
@@ -122,6 +125,7 @@ export default function StockPage() {
     return `${Number(material.unit_amount)} ${material.unit ?? ""}`;
   }
 
+  // Identifica lotes cuja validade já passou.
   function isExpired(date: string | null) {
     if (!date) return false;
 

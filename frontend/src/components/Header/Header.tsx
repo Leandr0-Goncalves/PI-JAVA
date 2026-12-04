@@ -27,6 +27,7 @@ const userMenuItems = [
   },
 ]
 
+// Exibe o usuário e os controles de navegação.
 export function Header({
   user,
   onLogout,

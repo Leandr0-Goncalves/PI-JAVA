@@ -13,6 +13,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
+// Confere a gravação imediata do H2 no perfil local.
 @SpringBootTest(
     properties = {
       "app.demo.enabled=false",
@@ -24,6 +25,7 @@ import org.springframework.test.context.DynamicPropertySource;
 class LocalDurabilityTests {
   @Autowired JdbcTemplate jdbc;
 
+  // Usa as opções locais com um arquivo de banco exclusivo do teste.
   @DynamicPropertySource
   static void isolateLocalDatabase(DynamicPropertyRegistry registry) throws IOException {
     var settings = new Properties();

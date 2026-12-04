@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
+// Registra quem executou cada ação no sistema.
 @Service
 @Transactional
 public class AuditService {
@@ -21,6 +22,7 @@ public class AuditService {
     this.json = json;
   }
 
+  // Salva a ação sem registrar a senha do usuário.
   public void record(User actor, String action, String type, Object id, Map<String, ?> details) {
     var log = new AuditLog();
     log.setActor(actor);
@@ -32,6 +34,7 @@ public class AuditService {
   }
 
   @Transactional(readOnly = true)
+  // Limita a consulta e converte os registros para a resposta da API.
   public List<AuditView> list(int limit) {
     return repository
         .findAllByOrderByCreatedAtDescIdDesc(PageRequest.of(0, Math.clamp(limit, 1, 250)))

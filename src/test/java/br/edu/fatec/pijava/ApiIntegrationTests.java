@@ -20,6 +20,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.*;
 
+// Exercita as rotas reais com dados isolados no H2.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.*;
 import java.util.*;
 
+// Representa um lote e sua quantidade disponível.
 @Entity
 @org.hibernate.annotations.Check(constraints = "current_quantity >= 0")
 @Table(
@@ -13,14 +14,17 @@ import java.util.*;
 public class MaterialLot extends BaseEntity {
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "material_id", nullable = false)
+  // A chave material_id aponta para o material deste lote.
   private Material material;
 
   @Column(nullable = false, length = 100)
   private String lotNumber;
 
+  // Materiais sem validade podem manter esta data vazia.
   private LocalDate expirationDate;
 
   @Column(nullable = false)
+  // Controla apenas a quantidade disponível neste lote.
   private int currentQuantity = 0;
 
   public MaterialLot() {}

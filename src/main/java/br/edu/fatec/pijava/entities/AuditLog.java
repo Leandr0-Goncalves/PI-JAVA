@@ -4,11 +4,13 @@ import jakarta.persistence.*;
 import java.time.*;
 import java.util.*;
 
+// Armazena o registro de uma ação realizada no sistema.
 @Entity
 @Table(name = "audit_logs")
 public class AuditLog extends BaseEntity {
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "actor_id")
+  // Identifica o usuário que executou a ação.
   private User actor;
 
   @Column(nullable = false, length = 80)
@@ -21,6 +23,7 @@ public class AuditLog extends BaseEntity {
   private String targetId;
 
   @Column(nullable = false, length = 4000)
+  // Guarda informações complementares da ação em JSON.
   private String details = "{}";
 
   public AuditLog() {}

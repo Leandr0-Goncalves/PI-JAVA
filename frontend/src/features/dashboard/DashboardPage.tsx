@@ -113,6 +113,7 @@ const movementColumns: ColumnsType<RecentMovement> = [
   },
 ];
 
+// Exibe os indicadores e os atalhos da visão geral.
 export function DashboardPage({
   userName,
   role,
@@ -126,6 +127,7 @@ export function DashboardPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Consulta os totais e as movimentações recentes do backend.
   const loadDashboard = useCallback(async () => {
     setLoading(true);
     try {

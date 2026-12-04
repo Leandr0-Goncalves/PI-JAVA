@@ -11,6 +11,7 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+// Atualiza saldo, lotes e movimentos na mesma transação.
 @Service
 @Transactional
 public class StockService {
@@ -30,6 +31,7 @@ public class StockService {
     this.audit = audit;
   }
 
+  // Soma a entrada ao lote e ao saldo total do material.
   public Map<String, Object> entry(Entry input, User actor) {
     var m = materials.locked(input.materialId());
     if (!m.getActive()) throw ApiException.missing("Material não encontrado ou inativo.");
@@ -38,6 +40,7 @@ public class StockService {
     if (input.expirationDate() != null
         && input.expirationDate().isBefore(LocalDate.now(ZoneId.of("America/Sao_Paulo"))))
       throw ApiException.invalid("A validade não pode ser uma data passada.");
+    // Reutiliza o lote quando material, número e validade coincidem.
     String number = input.lotNumber().trim();
     var lot =
         lots.findForMaterial(m.getId()).stream()
@@ -54,6 +57,7 @@ public class StockService {
                   l.setExpirationDate(input.expirationDate());
                   return l;
                 });
+    // Impede que a soma ultrapasse o limite de um número inteiro.
     try {
       lot.setCurrentQuantity(Math.addExact(lot.getCurrentQuantity(), input.quantity()));
       m.setCurrentStock(Math.addExact(m.getCurrentStock(), input.quantity()));
@@ -72,6 +76,7 @@ public class StockService {
     return Map.of("movement", ApiMapper.movement(movement), "material", ApiMapper.material(m));
   }
 
+  // Registra a saída manual e devolve o saldo atualizado.
   public Map<String, Object> exit(Long id, Movement input, User actor) {
     if (!"exit".equals(input.type()))
       throw ApiException.invalid(
@@ -102,10 +107,12 @@ public class StockService {
     if (remaining > 0)
       consumed.add(
           ApiMapper.movement(record(m, actor, null, "exit", remaining, notes, requisition)));
+    // Desconta do total a mesma quantidade retirada dos lotes.
     m.setCurrentStock(m.getCurrentStock() - quantity);
     return consumed;
   }
 
+  // Salva o movimento com usuário, material e lote.
   private StockMovement record(
       Material m, User u, MaterialLot lot, String type, int quantity, String notes, Requisition r) {
     var movement = new StockMovement();
@@ -120,6 +127,7 @@ public class StockService {
   }
 
   @Transactional(readOnly = true)
+  // Consulta o histórico do material e devolve DTOs.
   public List<MovementView> history(Long id) {
     materials.find(id);
     return movements.findByMaterialIdOrderByCreatedAtDescIdDesc(id).stream()

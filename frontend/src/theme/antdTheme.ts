@@ -1,6 +1,7 @@
 import type { ThemeConfig } from 'antd'
 import { colors } from './colors'
 
+// Aplica as cores e os estilos do PI aos componentes Ant Design.
 export const antdTheme: ThemeConfig = {
   token: {
     colorPrimary: colors.primary,

@@ -1,10 +1,12 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+rem Localiza o JDK antes de compilar.
 call scripts\java-env.cmd
 if errorlevel 1 exit /b 1
 set "APP_PROFILE=local"
 set "APP_PORT=8080"
+rem Escolhe o perfil e a porta informados no comando.
 :arguments
 if "%~1"=="" goto build
 if /I "%~1"=="-Avaliacao" goto evaluation
@@ -21,6 +23,7 @@ if "%~1"=="" exit /b 1
 set "APP_PORT=%~1"
 shift
 goto arguments
+rem Compila e inicia o servidor com o perfil escolhido.
 :build
 call mvnw.cmd -B -ntp -DskipTests package
 if errorlevel 1 exit /b 1

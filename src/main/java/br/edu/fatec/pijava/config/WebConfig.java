@@ -4,6 +4,7 @@ import br.edu.fatec.pijava.security.SessionInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
 
+// Liga a proteção das rotas e a navegação da interface ao Spring MVC.
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
   private final SessionInterceptor sessions;
@@ -13,11 +14,13 @@ public class WebConfig implements WebMvcConfigurer {
   }
 
   @Override
+  // Aplica a verificação de sessão às rotas /api.
   public void addInterceptors(InterceptorRegistry registry) {
     registry.addInterceptor(sessions).addPathPatterns("/api/**");
   }
 
   @Override
+  // Devolve a interface React ao abrir uma página diretamente.
   public void addViewControllers(ViewControllerRegistry registry) {
     for (String path :
         new String[] {

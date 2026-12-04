@@ -2,6 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
+	<!-- Herda as versões e os padrões do Spring Boot. -->
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
@@ -26,9 +27,11 @@
 		<tag/>
 		<url/>
 	</scm>
+	<!-- Define a versão do Java usada na compilação. -->
 	<properties>
 		<java.version>21</java.version>
 	</properties>
+	<!-- Declara as bibliotecas da API, persistência, validação e testes. -->
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -75,6 +78,7 @@
 		</dependency>
 	</dependencies>
 
+	<!-- Empacota o servidor e a interface no JAR executável. -->
 	<build>
 		<finalName>estoque-maria-claro-java</finalName>
 		<plugins>

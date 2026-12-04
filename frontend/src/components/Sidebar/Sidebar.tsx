@@ -18,6 +18,7 @@ import "./Sidebar.css";
 
 const { Sider } = Layout;
 
+// Organiza os módulos e seus atalhos no menu lateral.
 const menuItems = [
   {
     key: "dashboard",
@@ -77,6 +78,7 @@ const menuItems = [
   },
 ];
 
+// Filtra o menu de acordo com o perfil autenticado.
 const roleMenuPermissions: Record<string, string[]> = {
   admin: [
     "dashboard",
@@ -139,6 +141,7 @@ export function Sidebar({
     roleMenuPermissions[role] ?? roleMenuPermissions.requester,
   );
 
+  // Carrega os contadores de alertas e de requisições pendentes.
   useEffect(() => {
     let cancelled = false;
 

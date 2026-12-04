@@ -50,6 +50,7 @@ function RequisitionList({
   const [reviewingId, setReviewingId] = useState<string | null>(null);
   const [messageApi, contextHolder] = message.useMessage();
 
+  // Atualiza a lista pela rota recebida pelo componente.
   const loadRequisitions = useCallback(async () => {
     try {
       const result = await api<{ requisitions: Requisition[] }>(endpoint);
@@ -68,6 +69,7 @@ function RequisitionList({
     }
   }, [endpoint]);
 
+  // Confirma a decisão antes de aprovar ou recusar o pedido.
   const reviewRequisition = (
     request: Requisition,
     decision: "approved" | "rejected",
@@ -88,6 +90,7 @@ function RequisitionList({
         setReviewingId(request.id);
         setError("");
         try {
+          // Envia a decisão e o comentário do administrador.
           await api(`/requisitions/${request.id}/review`, {
             method: "POST",
             body: JSON.stringify({
@@ -292,6 +295,7 @@ function RequisitionList({
   );
 }
 
+// Mostra somente as requisições do solicitante autenticado.
 export function MyRequisitionsPage() {
   return (
     <RequisitionList
@@ -303,6 +307,7 @@ export function MyRequisitionsPage() {
   );
 }
 
+// Mostra os pedidos recebidos e as ações de análise.
 export function IncomingRequisitionsPage({
   isAdmin = false,
 }: {

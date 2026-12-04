@@ -38,7 +38,8 @@ mvnw.cmd spring-boot:run
 
 | Perfil | E-mail | Senha local |
 |---|---|---|
-| Administrador | `admin@local.test` | `12345678` |
+| Administrador — Leandro | `adm@gmail.com` | `12345678` |
+| Administrador de demonstração | `admin@local.test` | `12345678` |
 | Responsável pelo almoxarifado | `almoxarifado@local.test` | `12345678` |
 | Solicitante | `solicitante@local.test` | `12345678` |
 

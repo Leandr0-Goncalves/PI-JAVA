@@ -11,6 +11,7 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+// Aplica as regras dos cadastros de usuários e setores.
 @Service
 @Transactional
 public class AdminService {
@@ -54,6 +55,7 @@ public class AdminService {
         .orElseThrow(() -> ApiException.missing("Setor não encontrado."));
   }
 
+  // Evita nomes de setor repetidos antes de cadastrar.
   public DepartmentView createDepartment(DepartmentInput input, User actor) {
     String name = input.name().trim();
     if (departments.existsByNameIgnoreCase(name))
@@ -67,6 +69,7 @@ public class AdminService {
     return ApiMapper.department(d);
   }
 
+  // Atualiza o setor e registra a alteração.
   public DepartmentView updateDepartment(
       Long id, DepartmentPatch input, boolean descriptionPresent, User actor) {
     var d =
@@ -84,6 +87,7 @@ public class AdminService {
     return ApiMapper.department(d);
   }
 
+  // Associa o setor e protege a senha antes de salvar a conta.
   public UserView createUser(NewUser input, User actor) {
     if (input.name().isBlank()) throw ApiException.invalid("Nome inválido.");
     String email = input.email().trim().toLowerCase(Locale.ROOT);
@@ -102,7 +106,9 @@ public class AdminService {
     return ApiMapper.user(u);
   }
 
+  // Protege o último administrador e revoga sessões quando necessário.
   public UserView updateUser(Long id, UserPatch input, boolean departmentPresent, User actor) {
+    // Serializa mudanças que podem afetar o último administrador.
     var locked = users.lockAllUsers();
     var u =
         locked.stream()
@@ -136,6 +142,7 @@ public class AdminService {
         input.password() != null || !role.equals(u.getRole()) || active != u.getActive();
     u.setRole(role);
     u.setActive(active);
+    // Só altera o vínculo com o setor quando o campo foi enviado.
     if (departmentPresent)
       u.setDepartment(input.departmentId() == null ? null : findDepartment(input.departmentId()));
     if (input.password() != null) {

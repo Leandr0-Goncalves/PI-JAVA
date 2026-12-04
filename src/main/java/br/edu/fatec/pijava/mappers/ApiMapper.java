@@ -4,21 +4,26 @@ import br.edu.fatec.pijava.dtos.Requests.MaterialInput;
 import br.edu.fatec.pijava.dtos.Responses.*;
 import br.edu.fatec.pijava.entities.*;
 
+// Converte entidades e DTOs entre o banco e a API.
 public final class ApiMapper {
   private ApiMapper() {}
 
+  // Transforma o identificador da entidade em texto para a API.
   public static String id(BaseEntity e) {
     return e == null ? null : String.valueOf(e.getId());
   }
 
+  // Remove espaços excedentes e trata textos vazios.
   public static String text(String value) {
     return value == null || value.isBlank() ? null : value.trim();
   }
 
+  // Escolhe a medida ou o tamanho usado na apresentação.
   public static String unit(Material m) {
     return "size".equals(m.getUnitType()) ? m.getSize() : m.getUnit();
   }
 
+  // Monta a resposta da conta sem incluir o hash da senha.
   public static UserView user(User u) {
     return new UserView(
         id(u),
@@ -31,11 +36,13 @@ public final class ApiMapper {
         u.getUpdatedAt());
   }
 
+  // Monta a resposta com os dados do setor.
   public static DepartmentView department(Department d) {
     return new DepartmentView(
         id(d), d.getName(), d.getDescription(), d.getActive(), d.getCreatedAt());
   }
 
+  // Monta o DTO esperado pela tela de materiais.
   public static MaterialView material(Material m) {
     return new MaterialView(
         m.getId(),
@@ -53,6 +60,7 @@ public final class ApiMapper {
         m.getUpdatedAt());
   }
 
+  // Copia os campos válidos do cadastro para a entidade.
   public static void copy(MaterialInput input, Material m) {
     m.setName(input.name().trim());
     m.setDescription(text(input.description()));
@@ -65,6 +73,7 @@ public final class ApiMapper {
     if (input.active() != null) m.setActive(input.active());
   }
 
+  // Monta a resposta com saldo e validade do lote.
   public static LotView lot(MaterialLot l) {
     return new LotView(
         l.getId(),
@@ -74,6 +83,7 @@ public final class ApiMapper {
         l.getCurrentQuantity());
   }
 
+  // Calcula a quantidade que falta para atingir o mínimo.
   public static LowStock lowStock(Material m) {
     return new LowStock(
         id(m),
@@ -84,10 +94,12 @@ public final class ApiMapper {
         m.getMinimumStock() - m.getCurrentStock());
   }
 
+  // Monta a disponibilidade exibida na requisição.
   public static AvailableMaterial available(Material m) {
     return new AvailableMaterial(id(m), m.getName(), unit(m), m.getCurrentStock());
   }
 
+  // Inclui nomes dos envolvidos sem devolver entidades JPA.
   public static MovementView movement(StockMovement s) {
     return new MovementView(
         id(s),
@@ -102,6 +114,7 @@ public final class ApiMapper {
         s.getCreatedAt());
   }
 
+  // Monta o pedido e seus itens sem criar ciclos no JSON.
   public static RequisitionView requisition(Requisition r) {
     var items =
         r.getItems().stream()

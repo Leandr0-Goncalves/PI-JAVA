@@ -10,6 +10,7 @@ import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+// Carrega os dados iniciais quando ainda não existem usuários.
 @Component
 @ConditionalOnProperty(name = "app.demo.enabled", havingValue = "true")
 public class DemoDataInitializer implements ApplicationRunner {
@@ -23,6 +24,7 @@ public class DemoDataInitializer implements ApplicationRunner {
 
   @Override
   @Transactional
+  // Executa data.sql somente se o banco ainda não tiver usuários.
   public void run(ApplicationArguments args) {
     if (users.count() != 0) return;
     var populator = new ResourceDatabasePopulator(new ClassPathResource("data.sql"));

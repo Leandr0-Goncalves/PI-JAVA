@@ -21,6 +21,7 @@ import "./AppLayout.css";
 
 const { Content } = Layout;
 
+// Relaciona as opções do menu aos caminhos do navegador.
 const pagePaths: Record<string, string> = {
   dashboard: "/",
   estoque: "/estoque",
@@ -39,6 +40,7 @@ const pagePaths: Record<string, string> = {
   setores: "/setores",
 };
 
+// Define as páginas disponíveis para cada perfil.
 const rolePagePermissions: Record<string, string[]> = {
   admin: Object.keys(pagePaths),
   stock_manager: [
@@ -73,6 +75,7 @@ function canAccessPage(role: string, page: string) {
   return allowedPages.includes(page);
 }
 
+// Localiza a página correspondente à URL atual.
 function resolvePage(pathname: string, role: string) {
   const page =
     pathname === "/produtos"
@@ -144,6 +147,7 @@ export function AppLayout({
     return () => window.removeEventListener("popstate", syncPageFromLocation);
   }, [user.role]);
 
+  // Atualiza o endereço e a página selecionada.
   function navigateToPage(page: string) {
     setMobileNavOpen(false);
 

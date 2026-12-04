@@ -102,6 +102,7 @@ function isValidDate(value: string) {
     localDateString(dateFromInput(value)) === value;
 }
 
+// Calcula o início e o fim do período escolhido.
 function getLocalDateRange(
   mode: FilterMode,
   dateValue: string,
@@ -216,6 +217,7 @@ function formatPdfDate(date: Date) {
   return new Intl.DateTimeFormat("pt-BR").format(date);
 }
 
+// Gera o PDF com os dados do período selecionado.
 async function createHistoryPdf(
   report: HistoryData,
   start: Date,
@@ -509,6 +511,7 @@ const topMaterialColumns: ColumnsType<TopMaterial> = [
   },
 ];
 
+// Controla os filtros e a consulta do histórico de movimentações.
 export function HistoryPage() {
   const [today] = useState(() => localDateString(new Date()));
   const [currentYear] = useState(() => new Date().getFullYear());
@@ -606,6 +609,7 @@ export function HistoryPage() {
     setPage(1);
   }
 
+  // Carrega todas as páginas do período antes de gerar o PDF.
   async function generatePdf() {
     if (!range.start || !range.end || range.error) return;
 

@@ -1,3 +1,4 @@
+// Mantém a mensagem e o código HTTP retornados pelo servidor.
 export class ApiError extends Error {
   status: number
 
@@ -8,6 +9,7 @@ export class ApiError extends Error {
   }
 }
 
+// Adiciona /api ao caminho e envia o cookie da sessão.
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response
   try {
@@ -24,6 +26,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError('Não foi possível conectar ao servidor. Confira se a API está em execução e tente novamente.', 0)
   }
 
+  // Trata respostas sem conteúdo antes de ler o JSON.
   if (response.status === 204) return undefined as T
 
   const body = await response.json().catch(() => ({}))

@@ -13,12 +13,14 @@ const { Title, Text } = Typography
 
 type AuthUser = { id: string; name: string; email: string; role: string }
 
+// Exibe o formulário de autenticação do sistema.
 export default function Login({ onLogin }: { onLogin: (user: AuthUser) => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  // Envia as credenciais e entrega o usuário autenticado à aplicação.
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError('')

@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.util.*;
 import org.springframework.data.jpa.repository.*;
 
+// Consulta o histórico de entradas e saídas.
 public interface StockMovementRepository extends JpaRepository<StockMovement, Long> {
   List<StockMovement> findByMaterialIdOrderByCreatedAtDescIdDesc(Long id);
 

@@ -1,5 +1,6 @@
 package br.edu.fatec.pijava.exceptions;
 
+// Representa um erro de negócio com código HTTP e mensagem.
 public class ApiException extends RuntimeException {
   private final int status;
 

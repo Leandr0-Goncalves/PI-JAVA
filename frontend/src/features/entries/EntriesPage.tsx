@@ -15,6 +15,7 @@ type Material = {
   active: boolean;
 };
 
+// Controla o registro de entradas por material e lote.
 export default function MaterialEntriesPage() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [materialId, setMaterialId] = useState("");
@@ -31,6 +32,7 @@ export default function MaterialEntriesPage() {
     markComplete: markMaterialsLoadComplete,
   } = useLoadingComplete();
 
+  // Carrega apenas os materiais ativos para receber entradas.
   useEffect(() => {
     async function loadMaterials() {
       try {
@@ -83,6 +85,7 @@ export default function MaterialEntriesPage() {
     return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
   }
 
+  // Valida a data digitada e converte para o formato da API.
   function parseExpirationDate(value: string) {
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
     if (!match) return null;
@@ -104,6 +107,7 @@ export default function MaterialEntriesPage() {
     return `${yearText}-${monthText}-${dayText}`;
   }
 
+  // Confere quantidade, lote e validade antes de registrar a entrada.
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -155,6 +159,7 @@ export default function MaterialEntriesPage() {
     try {
       setSaving(true);
 
+      // Envia os dados para atualizar lote, saldo e histórico.
       await api("/materials/entries", {
         method: "POST",
         body: JSON.stringify({

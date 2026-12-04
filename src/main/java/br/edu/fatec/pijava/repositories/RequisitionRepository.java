@@ -6,6 +6,7 @@ import java.util.*;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
+// Consulta pedidos e controla o bloqueio durante a revisão.
 public interface RequisitionRepository extends JpaRepository<Requisition, Long> {
   List<Requisition> findAllByOrderByCreatedAtAscIdAsc();
 
@@ -15,6 +16,7 @@ public interface RequisitionRepository extends JpaRepository<Requisition, Long> 
 
   long countByStatusAndRequesterId(String status, Long id);
 
+  // Bloqueia o registro até o fim da transação de alteração.
   @Lock(LockModeType.PESSIMISTIC_WRITE)
   @Query("select r from Requisition r where r.id=:id")
   Optional<Requisition> lockById(@Param("id") Long id);

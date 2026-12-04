@@ -2,6 +2,8 @@
 
 Use `iniciar.cmd -Avaliacao` para ter o mesmo conjunto inicial de dados em cada apresentação. O perfil local preserva dados e serve para continuar o desenvolvimento.
 
+A ordem recomendada das capturas está no [guia de prints para apresentação](prints-apresentacao.md).
+
 ## Percurso sugerido
 
 1. Abra `/hello`: identifique `@RestController` e `@GetMapping`.

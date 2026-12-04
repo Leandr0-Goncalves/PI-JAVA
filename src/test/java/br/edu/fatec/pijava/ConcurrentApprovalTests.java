@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+// Confere que duas aprovações não baixam o mesmo pedido duas vezes.
 @SpringBootTest(
     properties =
         "spring.datasource.url=jdbc:h2:mem:concurrency;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000")
@@ -46,6 +47,7 @@ class ConcurrentApprovalTests {
     requisitions.create(new NewRequisition(List.of(new Item(materialId, 4))), admin);
     var repositoryRequisitions = requisitions.list(admin, false);
     long requisitionId = Long.parseLong(repositoryRequisitions.getFirst().id());
+    // Dispara as duas tentativas ao mesmo tempo.
     var start = new CountDownLatch(1);
     try (var executor = Executors.newFixedThreadPool(2)) {
       Callable<Integer> action =

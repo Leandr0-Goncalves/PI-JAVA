@@ -20,6 +20,7 @@ const roleLabels: Record<User['role'], string> = {
   requester: 'Solicitante',
 }
 
+// Gerencia contas, perfis e vínculos com setores.
 export function UsersPage({ currentUserId }: { currentUserId: string }) {
   const [users, setUsers] = useState<User[]>([])
   const [departments, setDepartments] = useState<Department[]>([])
@@ -55,6 +56,7 @@ export function UsersPage({ currentUserId }: { currentUserId: string }) {
       })
   }, [])
 
+  // Prepara o formulário para uma nova conta.
   function openCreate() {
     setSelected(null)
     setIsCreating(true)
@@ -62,12 +64,14 @@ export function UsersPage({ currentUserId }: { currentUserId: string }) {
     form.setFieldsValue({ role: 'requester', active: true })
   }
 
+  // Preenche o formulário com os dados da conta selecionada.
   function openEdit(user: User) {
     setSelected(user)
     setIsCreating(false)
     form.setFieldsValue({ ...user, password: undefined })
   }
 
+  // Valida os campos e envia o cadastro ou a alteração.
   async function save() {
     try {
       const values = await form.validateFields()

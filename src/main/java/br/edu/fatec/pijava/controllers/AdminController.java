@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.*;
 
+// Expõe os cadastros administrativos de usuários e setores.
 @RestController
 @RequestMapping("/api")
 public class AdminController {
@@ -30,18 +31,21 @@ public class AdminController {
   }
 
   @GetMapping("/users")
+  // Lista usuários para o administrador.
   public Object users(HttpServletRequest req) {
     Access.admin(Access.user(req));
     return Map.of("users", admin.users());
   }
 
   @GetMapping("/users/{id}")
+  // Busca uma conta pelo ID da URL.
   public Object user(@PathVariable Long id, HttpServletRequest req) {
     Access.admin(Access.user(req));
     return Map.of("user", admin.user(id));
   }
 
   @PostMapping("/users")
+  // Valida os dados e cadastra uma conta.
   public ResponseEntity<?> newUser(@Valid @RequestBody NewUser body, HttpServletRequest req) {
     Access.admin(Access.user(req));
     var u = admin.createUser(body, Access.user(req));
@@ -51,6 +55,7 @@ public class AdminController {
   @RequestMapping(
       value = "/users/{id}",
       method = {RequestMethod.PATCH, RequestMethod.PUT})
+  // Distingue setor não informado de setor removido.
   public Object updateUser(
       @PathVariable Long id, @RequestBody JsonNode body, HttpServletRequest req) {
     Access.admin(Access.user(req));
@@ -60,18 +65,21 @@ public class AdminController {
   }
 
   @GetMapping("/departments")
+  // Lista os setores cadastrados.
   public Object departments(HttpServletRequest req) {
     Access.admin(Access.user(req));
     return Map.of("departments", admin.departments());
   }
 
   @GetMapping("/departments/{id}")
+  // Busca um setor pelo ID da URL.
   public Object department(@PathVariable Long id, HttpServletRequest req) {
     Access.admin(Access.user(req));
     return Map.of("department", admin.department(id));
   }
 
   @PostMapping("/departments")
+  // Valida os dados e cadastra um setor.
   public ResponseEntity<?> newDepartment(
       @Valid @RequestBody DepartmentInput body, HttpServletRequest req) {
     Access.admin(Access.user(req));
@@ -83,6 +91,7 @@ public class AdminController {
   @RequestMapping(
       value = "/departments/{id}",
       method = {RequestMethod.PATCH, RequestMethod.PUT})
+  // Atualiza os campos enviados para o setor.
   public Object updateDepartment(
       @PathVariable Long id, @RequestBody JsonNode body, HttpServletRequest req) {
     Access.admin(Access.user(req));
@@ -93,11 +102,13 @@ public class AdminController {
   }
 
   @GetMapping("/audit")
+  // Consulta as ações registradas na auditoria.
   public Object audit(@RequestParam(defaultValue = "100") int limit, HttpServletRequest req) {
     Access.admin(Access.user(req));
     return Map.of("events", audit.list(limit));
   }
 
+  // Aplica Bean Validation aos campos de atualização.
   private <T> void validate(T input) {
     if (input == null) throw ApiException.invalid("Informe os campos para atualizar.");
     var violations = validator.validate(input);

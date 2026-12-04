@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 
+// Representa o cadastro e o saldo total de um material.
 @Entity
 @org.hibernate.annotations.Check(constraints = "current_stock >= 0 and minimum_stock >= 0")
 @Table(name = "materials")
@@ -16,6 +17,7 @@ public class Material extends BaseEntity {
   private String description;
 
   @Column(nullable = false, length = 10)
+  // Distingue materiais por medida ou por tamanho.
   private String unitType;
 
   @Column(length = 10)
@@ -31,6 +33,7 @@ public class Material extends BaseEntity {
   private boolean perishable = false;
 
   @Column(nullable = false)
+  // Guarda o saldo total e o limite mínimo do material.
   private int currentStock = 0;
 
   @Column(nullable = false)
@@ -40,9 +43,11 @@ public class Material extends BaseEntity {
   private boolean active = true;
 
   @OneToMany(mappedBy = "material")
+  // O material pode possuir vários lotes.
   private List<MaterialLot> lots = new ArrayList<>();
 
   @OneToMany(mappedBy = "material")
+  // As movimentações mantêm o histórico deste material.
   private List<StockMovement> movements = new ArrayList<>();
 
   public Material() {}

@@ -11,6 +11,7 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+// Calcula os indicadores e os agrupamentos do histórico.
 @Service
 @Transactional(readOnly = true)
 public class HistoryService {
@@ -33,6 +34,7 @@ public class HistoryService {
     this.requisitionService = requisitionService;
   }
 
+  // Reúne totais, alertas e movimentações recentes.
   public Dashboard dashboard(User actor) {
     var low = materialService.lowStock();
     return new Dashboard(
@@ -45,6 +47,7 @@ public class HistoryService {
             .toList());
   }
 
+  // Filtra o período e monta totais, grupos e paginação.
   public History history(
       String fromText,
       String toText,
@@ -78,6 +81,7 @@ public class HistoryService {
             all.stream().filter(m -> "exit".equals(m.getType())).count(),
             sum(all, "entry"),
             sum(all, "exit"));
+    // Agrupa as quantidades no fuso horário escolhido.
     var grouped = new TreeMap<LocalDateTime, long[]>();
     for (var m : all) {
       var dt = LocalDateTime.ofInstant(m.getCreatedAt(), zone);
@@ -103,6 +107,7 @@ public class HistoryService {
                 exited
                     .computeIfAbsent(m.getMaterial().getId(), id -> new Stats(m.getMaterial()))
                     .add(m.getQuantity()));
+    // Limita os indicadores pessoais às requisições do solicitante.
     var requested = new HashMap<Long, Stats>();
     for (var r : requisitions.findAllByOrderByCreatedAtAscIdAsc()) {
       if (r.getCreatedAt().isBefore(from)
@@ -124,6 +129,7 @@ public class HistoryService {
         size);
   }
 
+  // Soma as quantidades de um tipo de movimentação.
   private long sum(List<StockMovement> all, String type) {
     return all.stream()
         .filter(m -> type.equals(m.getType()))
@@ -146,6 +152,7 @@ public class HistoryService {
     }
   }
 
+  // Ordena os materiais por quantidade e limita o resultado.
   private List<TopMaterial> top(Map<Long, Stats> stats) {
     return stats.values().stream()
         .map(

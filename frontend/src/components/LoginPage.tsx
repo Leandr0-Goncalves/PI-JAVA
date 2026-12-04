@@ -6,6 +6,7 @@ const { Title } = Typography
 
 type User = { id: string; name: string; email: string; role: string }
 
+// Mantém o componente alternativo de autenticação do PI.
 export function LoginPage({ onLogin }: { onLogin: (user: User) => void }) {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)

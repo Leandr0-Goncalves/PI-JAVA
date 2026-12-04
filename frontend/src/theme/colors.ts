@@ -18,6 +18,7 @@ const palette = {
   danger: '#D32F2F',
 } as const
 
+// Centraliza a paleta usada pelas telas do sistema.
 export const colors = {
   primary: palette.primary,
   primaryDark: palette.primaryDark,

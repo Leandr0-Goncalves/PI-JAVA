@@ -11,6 +11,7 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+// Valida os pedidos e controla sua aprovação ou recusa.
 @Service
 @Transactional
 public class RequisitionService {
@@ -37,6 +38,7 @@ public class RequisitionService {
   }
 
   @Transactional(readOnly = true)
+  // Escolhe a consulta geral ou apenas os pedidos do solicitante.
   public List<RequisitionView> list(User actor, boolean mine) {
     return (mine
             ? repository.findByRequesterIdOrderByCreatedAtAscIdAsc(actor.getId())
@@ -45,6 +47,7 @@ public class RequisitionService {
   }
 
   @Transactional(readOnly = true)
+  // Conta os pedidos pendentes de acordo com o perfil.
   public long pending(User actor) {
     return "requester".equals(actor.getRole())
         ? repository.countByStatusAndRequesterId("pending", actor.getId())
@@ -52,6 +55,7 @@ public class RequisitionService {
   }
 
   @Transactional(readOnly = true)
+  // Impede que um solicitante consulte o pedido de outro usuário.
   public RequisitionView find(Long id, User actor) {
     var r =
         repository
@@ -62,6 +66,7 @@ public class RequisitionService {
     return ApiMapper.requisition(r);
   }
 
+  // Associa solicitante, setor e materiais sem baixar o estoque.
   public Map<String, Object> create(NewRequisition input, User actor) {
     var owner =
         users
@@ -72,6 +77,7 @@ public class RequisitionService {
     if (!"admin".equals(actor.getRole()) && (dept == null || !dept.getActive()))
       throw ApiException.conflict(
           "Seu usuário precisa estar vinculado a um setor ativo para criar uma requisição.");
+    // Ordena os materiais e rejeita itens repetidos.
     var sorted = input.items().stream().sorted(Comparator.comparing(Item::materialId)).toList();
     if (sorted.stream().map(Item::materialId).distinct().count() != sorted.size())
       throw ApiException.invalid("Cada produto pode aparecer apenas uma vez na requisição.");
@@ -97,12 +103,14 @@ public class RequisitionService {
               item.quantity(),
               m.getCurrentStock()));
     }
+    // Salva a requisição e seus itens pela associação JPA.
     repository.saveAndFlush(r);
     audit.record(
         actor, "requisitions.create", "requisition", r.getId(), Map.of("itemCount", sorted.size()));
     return Map.of("requisition", ApiMapper.requisition(r), "availability", availability);
   }
 
+  // Confere a decisão e realiza a aprovação integral do pedido.
   public Map<String, String> review(Long id, Review input, User actor) {
     var r =
         repository
@@ -114,6 +122,7 @@ public class RequisitionService {
       // Ordem única de bloqueios evita impasses entre requisições com vários produtos.
       var sorted =
           r.getItems().stream().sorted(Comparator.comparing(i -> i.getMaterial().getId())).toList();
+      // Confere todos os saldos antes de iniciar qualquer baixa.
       var locked = new LinkedHashMap<Long, Material>();
       for (var i : sorted) {
         var m = materials.locked(i.getMaterial().getId());
@@ -133,6 +142,7 @@ public class RequisitionService {
                 + (ApiMapper.text(input.comment()) == null ? "" : ": " + input.comment().trim()),
             r);
     }
+    // Registra a decisão e o administrador responsável.
     r.setStatus(input.status());
     r.setNotes(ApiMapper.text(input.comment()));
     r.setReviewedBy(actor);

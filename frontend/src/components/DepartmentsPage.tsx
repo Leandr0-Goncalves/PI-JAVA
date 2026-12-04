@@ -9,6 +9,7 @@ type Department = {
   active: boolean
 }
 
+// Gerencia o cadastro dos setores da instituição.
 export function DepartmentsPage() {
   const [departments, setDepartments] = useState<Department[]>([])
   const [selected, setSelected] = useState<Department | null>(null)
@@ -46,6 +47,7 @@ export function DepartmentsPage() {
     form.setFieldsValue(department)
   }
 
+  // Envia o novo setor ou os dados alterados.
   async function save() {
     try {
       const values = await form.validateFields()
