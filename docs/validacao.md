@@ -1,5 +1,7 @@
 # Validação da versão Java
 
+Auditoria ampliada: consulte [Verificação de integridade e funcionamento](verificacao-integridade.md), com 17 testes e a correção de persistência local.
+
 Verificações realizadas em 03/12/2026, com Java 21 e Spring Boot 4.2.0.
 
 ## Testes automatizados

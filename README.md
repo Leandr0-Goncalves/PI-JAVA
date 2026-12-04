@@ -69,7 +69,7 @@ As regras seguem o código atual do PI, inclusive a aprovação somente por `adm
 | `avaliacao` | Apresentação reproduzível; dados reiniciados ao encerrar | `jdbc:h2:mem:avaliacao` |
 | `test` | Testes automatizados isolados; sem seeding | `jdbc:h2:mem:testdb` |
 
-O console fica em [http://localhost:8080/h2-console](http://localhost:8080/h2-console). Use a URL JDBC do perfil em execução (as opções adicionais presentes no arquivo de configuração podem ser mantidas), usuário `sa` e senha vazia. O banco de arquivos fica em `data/`, ignorado pelo Git. O perfil de avaliação não altera os dados persistentes do perfil local.
+O console fica em [http://localhost:8080/h2-console](http://localhost:8080/h2-console). Use a URL JDBC do perfil em execução (as opções adicionais presentes no arquivo de configuração podem ser mantidas), usuário `sa` e senha vazia. O banco de arquivos fica em `data/`, ignorado pelo Git. O perfil de avaliação não altera os dados persistentes do perfil local. O perfil local usa `WRITE_DELAY=0` para gravar cada transação imediatamente, inclusive quando o processo é encerrado de forma abrupta.
 
 Esta versão usa um banco próprio. Os dados e as credenciais do PostgreSQL do PI original não foram importados. Para inspecionar relações, consulte [Modelagem JPA](docs/modelagem-jpa.md).
 
