@@ -1,4 +1,6 @@
 # Estoque Maria Claro — PI em Java
+Integrantes: Enzo Bernardo, Leandro Augusto, Lucas Ruivo e Rui Henrique
+
 
 Versão do Projeto Integrador do almoxarifado do Instituto Maria Claro com **backend Java 21, Spring Boot 4.2, Spring Data JPA e H2**. A interface React/TypeScript do PI foi preservada para manter login, cores, menus, formulários, tabelas, navegação e exportação PDF próximos do sistema original.
 
